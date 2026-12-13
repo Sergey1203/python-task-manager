@@ -1,13 +1,11 @@
 STATUS_DONE = "[Выполнена]"
 STATUS_PENDING = "[В работе]"
 
-
 def _get_index_or_raise(tasks: list[dict], task_number: int) -> int:
     """Проверяет номер задачи и возвращает её индекс в списке (от 0)."""
     if task_number < 1 or task_number > len(tasks):
         raise IndexError(f"Задачи с номером {task_number} не существует.")
     return task_number - 1
-
 
 def create_task(tasks: list[dict], title: str) -> dict:
     """Создаёт и добавляет новую задачу в список (бизнес-логика)."""
@@ -18,7 +16,6 @@ def create_task(tasks: list[dict], title: str) -> dict:
     tasks.append(task)
     return task
 
-
 def mark_task_completed(tasks: list[dict], task_number: int) -> bool:
     """Отмечает задачу выполненной. Возвращает False, если она уже выполнена."""
     index = _get_index_or_raise(tasks, task_number)
@@ -27,22 +24,20 @@ def mark_task_completed(tasks: list[dict], task_number: int) -> bool:
     tasks[index]["completed"] = True
     return True
 
-
 def remove_task(tasks: list[dict], task_number: int) -> dict:
     """Удаляет задачу по номеру и возвращает её словарь."""
     index = _get_index_or_raise(tasks, task_number)
     return tasks.pop(index)
 
-
 def display_menu() -> None:
     """Выводит главное меню программы в консоль."""
-    print("\n--- КОНСОЛЬНЫЙ МЕНЕДЖЕР ЗАДАЧ ---")
+    print("\n=== КОНСОЛЬНЫЙ МЕНЕДЖЕР ЗАДАЧ ===")
     print("1. Показать список задач")
     print("2. Добавить новую задачу")
     print("3. Отметить задачу выполненной")
     print("4. Удалить задачу")
     print("5. Выйти из программы")
-
+    print("6. Помощь")
 
 def show_tasks(tasks: list[dict]) -> None:
     """Отображает текущий список задач с номером, названием и статусом."""
@@ -55,7 +50,6 @@ def show_tasks(tasks: list[dict]) -> None:
         status = STATUS_DONE if task["completed"] else STATUS_PENDING
         print(f"{index}. {status} {task['title']}")
 
-
 def add_task(tasks: list[dict]) -> None:
     """Запрашивает название и добавляет новую задачу в список."""
     title = input("Введите название задачи: ")
@@ -65,7 +59,6 @@ def add_task(tasks: list[dict]) -> None:
     except ValueError as err:
         print(f"Ошибка: {err}")
 
-
 def get_valid_task_index(tasks: list[dict], prompt: str) -> int | None:
     """Запрашивает номер задачи у пользователя и возвращает его (от 1)."""
     user_input = input(prompt).strip()
@@ -73,7 +66,6 @@ def get_valid_task_index(tasks: list[dict], prompt: str) -> int | None:
         print("Ошибка: необходимо ввести целое положительное число.")
         return None
     return int(user_input)
-
 
 def complete_task(tasks: list[dict]) -> None:
     """Отмечает выбранную задачу как выполненную через консоль."""
@@ -93,7 +85,6 @@ def complete_task(tasks: list[dict]) -> None:
     except IndexError as err:
         print(f"Ошибка: {err}")
 
-
 def delete_task(tasks: list[dict]) -> None:
     """Удаляет выбранную задачу из списка через консоль."""
     if not tasks:
@@ -109,6 +100,14 @@ def delete_task(tasks: list[dict]) -> None:
     except IndexError as err:
         print(f"Ошибка: {err}")
 
+def show_help() -> None:
+    """Выводит краткую справку по командам менеджера задач."""
+    print("\n--- СПРАВКА ---")
+    print("1 - показать все текущие задачи и их статус;")
+    print("2 - добавить новую задачу по названию;")
+    print("3 - отметить задачу выполненной по её номеру;")
+    print("4 - удалить задачу по её номеру;")
+    print("5 - выйти из программы.")
 
 def main() -> None:
     """Основной цикл работы программы."""
@@ -116,7 +115,7 @@ def main() -> None:
 
     while True:
         display_menu()
-        choice = input("Выберите пункт меню (1-5): ").strip()
+        choice = input("Выберите пункт меню (1-6): ").strip()
 
         if choice == "1":
             show_tasks(tasks)
@@ -129,9 +128,10 @@ def main() -> None:
         elif choice == "5":
             print("Работа программы завершена. До свидания!")
             break
+        elif choice == "6":
+            show_help()
         else:
             print("Ошибка: неверный пункт меню. Введите число от 1 до 5.")
-
 
 if __name__ == "__main__":
     main()

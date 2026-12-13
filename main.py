@@ -127,7 +127,7 @@ def main() -> None:
         elif choice == "4":
             delete_task(tasks)
         elif choice == "5":
-            print("Выход из программы. До свидания!")
+            print("Работа программы завершена. До свидания!")
             break
         else:
             print("Ошибка: неверный пункт меню. Введите число от 1 до 5.")
